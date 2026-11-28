@@ -163,7 +163,23 @@ def update_product(p_id, p_name, p_category, p_price,
                 return "Product not found."
 
         return None
-
     except sqlite3.IntegrityError:
         return "Product could not be updated. Check SKU and product details."
+
+def delete_product(p_id):
+
+    db_path = Path(__file__).resolve().parent / "instance" / "retail.db"
+
+    with sqlite3.connect(db_path) as retail_conn:
+        retail_cursor = retail_conn.cursor()
+
+        retail_cursor.execute("""
+            DELETE FROM retail_inventory
+            WHERE p_id = ?
+        """, (p_id,))
+
+        if retail_cursor.rowcount == 0:
+            return "Product not found."
+
+    return None
         

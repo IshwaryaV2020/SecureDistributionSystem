@@ -12,9 +12,7 @@
 
     <a href="{{ url_for('home') }}">Back to Homepage</a>
     {% if session.get("userrole") in ["admin", "inventory_manager"] %}
-
-    <a href="{{ url_for('product_add') }}">Add Product</a>
-    
+        <a href="{{ url_for('product_add') }}">Add Product</a>
     {% endif %}
     <table border="1">
         <thead>
@@ -50,6 +48,11 @@
                         <a href="{{ url_for('product_edit', p_id=item['p_id']) }}">
             Edit
         </a>
+        {% if session.get("userrole") == "admin" %}
+    <a href="{{ url_for('product_delete', p_id=item['p_id']) }}">
+        Delete
+    </a>
+{% endif %}
     </td>
 {% endif %}
             </tr>
@@ -60,7 +63,7 @@
 </td>
             </tr>
             {% endfor %}
-            
+
         </tbody>
     </table>
 

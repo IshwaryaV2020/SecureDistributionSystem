@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Retail Product</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='retail_style.css') }}">
+</head>
+
+<body>
+
+    <h1>Delete Retail Product</h1>
+
+    <a href="{{ url_for('products') }}">Back to Product Inventory</a>
+
+    <h2>Confirm Product Deletion</h2>
+
+    <p>Product Name: {{ product['p_name'] }}</p>
+    <p>Product SKU: {{ product['p_sku'] }}</p>
+    <p>Product Quantity: {{ product['p_quantity'] }}</p>
+
+    <p>This action will permanently delete the product.</p>
+
+    {% if error %}
+        <p class="error_msg">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST"
+          action="{{ url_for('product_delete', p_id=product['p_id']) }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Enter Admin Password to Confirm Deletion</label>
+
+        <input type="password" name="admin_pwd" required>
+
+        <button type="submit">Confirm Deletion</button>
+
+    </form>
+
+</body>
+</html>

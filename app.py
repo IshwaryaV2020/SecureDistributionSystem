@@ -8,7 +8,7 @@ from pathlib import Path
 from retail_security import verify_user_pwd
 from retail_products import (
     view_products, add_product, retail_categories,
-    get_product, update_product
+    get_product, update_product, delete_product
 )
 from flask import abort
 
@@ -144,6 +144,51 @@ def product_edit(p_id):
         "edit_product.html",
         product=product,
         retail_categories=retail_categories
+    )
+
+@app.route("/products/delete/<int:p_id>", methods=["GET", "POST"])
+@retail_role_required("admin")
+def product_delete(p_id):
+
+    product = get_product(p_id)
+
+    if product is None:
+        abort(404)
+
+    if request.method == "POST":
+
+        admin_pwd = request.form.get("admin_pwd", "")
+
+        db_path = Path(__file__).resolve().parent / "instance" / "retail.db"
+
+        with sqlite3.connect(db_path) as retail_conn:
+            retail_cursor = retail_conn.cursor()
+
+            retail_cursor.execute("""
+                SELECT user_pwd_hash
+                FROM retail_users
+                WHERE userid = ? AND userrole = ?
+            """, (session["userid"], "admin"))
+
+            user = retail_cursor.fetchone()
+
+        if not user or not verify_user_pwd(admin_pwd, user[0]):
+            return render_template(
+                "delete_product.html",
+                product=product,
+                error="Password verification failed."
+            ), 403
+
+        validation_error = delete_product(p_id)
+
+        if validation_error:
+            abort(404)
+
+        return redirect(url_for("products"))
+
+    return render_template(
+        "delete_product.html",
+        product=product
     )
 
 if __name__ == "__main__":
