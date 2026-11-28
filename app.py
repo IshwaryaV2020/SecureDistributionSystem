@@ -6,7 +6,11 @@ from flask import Flask, render_template, request, session, redirect, url_for
 import sqlite3
 from pathlib import Path
 from retail_security import verify_user_pwd
-from retail_products import view_products, add_product, retail_categories
+from retail_products import (
+    view_products, add_product, retail_categories,
+    get_product, update_product
+)
+from flask import abort
 
 
 app = Flask(__name__, static_folder="style")
@@ -102,6 +106,43 @@ def product_add():
 
     return render_template(
         "add_product.html",
+        retail_categories=retail_categories
+    )
+
+@app.route("/products/edit/<int:p_id>", methods=["GET", "POST"])
+@retail_role_required("admin", "inventory_manager")
+def product_edit(p_id):
+
+    product = get_product(p_id)
+
+    if product is None:
+        abort(404)
+
+    if request.method == "POST":
+
+        validation_error = update_product(
+            p_id,
+            request.form.get("p_name", ""),
+            request.form.get("p_category", ""),
+            request.form.get("p_price", ""),
+            request.form.get("p_quantity", ""),
+            request.form.get("p_desc", ""),
+            request.form.get("p_sku", "")
+        )
+
+        if validation_error:
+            return render_template(
+                "edit_product.html",
+                product=product,
+                error=validation_error,
+                retail_categories=retail_categories
+            ), 400
+
+        return redirect(url_for("products"))
+
+    return render_template(
+        "edit_product.html",
+        product=product,
         retail_categories=retail_categories
     )
 

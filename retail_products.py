@@ -103,4 +103,67 @@ def add_product(p_name, p_category, p_price,
     except sqlite3.IntegrityError:
         return "Product could not be added. Check SKU and product details."
 
+def get_product(p_id):
+
+    db_path = Path(__file__).resolve().parent / "instance" / "retail.db"
+
+    with sqlite3.connect(db_path) as retail_conn:
+
+        retail_conn.row_factory = sqlite3.Row
+        retail_cursor = retail_conn.cursor()
+
+        retail_cursor.execute("""
+            SELECT p_id, p_name, p_category, p_price,
+                   p_quantity, p_desc, p_sku, p_creationdate
+            FROM retail_inventory
+            WHERE p_id = ?
+        """, (p_id,))
+
+        return retail_cursor.fetchone()
+
+def update_product(p_id, p_name, p_category, p_price,
+                   p_quantity, p_desc, p_sku):
+
+    validation_error = validate_product(
+        p_name, p_category, p_price,
+        p_quantity, p_desc, p_sku
+    )
+
+    if validation_error:
+        return validation_error
+
+    price_euro = Decimal(p_price)
+
+    db_path = Path(__file__).resolve().parent / "instance" / "retail.db"
+
+    try:
+        with sqlite3.connect(db_path) as retail_conn:
+            retail_cursor = retail_conn.cursor()
+
+            retail_cursor.execute("""
+                UPDATE retail_inventory
+                SET p_name = ?,
+                    p_category = ?,
+                    p_price = ?,
+                    p_quantity = ?,
+                    p_desc = ?,
+                    p_sku = ?
+                WHERE p_id = ?
+            """, (
+                p_name.strip(),
+                p_category,
+                int(price_euro * 100),
+                int(p_quantity),
+                p_desc.strip(),
+                p_sku.strip(),
+                p_id
+            ))
+
+            if retail_cursor.rowcount == 0:
+                return "Product not found."
+
+        return None
+
+    except sqlite3.IntegrityError:
+        return "Product could not be updated. Check SKU and product details."
         

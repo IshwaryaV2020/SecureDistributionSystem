@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Retail Product</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='retail_style.css') }}">
+</head>
+
+<body>
+
+    <h1>Edit Retail Product</h1>
+
+    <a href="{{ url_for('products') }}">Back to Product Inventory</a>
+
+    {% if error %}
+        <p class="error_msg">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST"
+          action="{{ url_for('product_edit', p_id=product['p_id']) }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Product Name</label>
+        <input type="text" name="p_name"
+               value="{{ product['p_name'] }}"
+               maxlength="100" required>
+
+        <label>Product Category</label>
+        <select name="p_category" required>
+            {% for category in retail_categories %}
+                <option value="{{ category }}"
+                    {% if category == product['p_category'] %}
+                        selected
+                    {% endif %}>
+                    {{ category }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Product Price (€)</label>
+        <input type="number" name="p_price"
+               value="{{ '%.2f'|format(product['p_price'] / 100) }}"
+               min="0" step="0.01" required>
+
+        <label>Product Quantity</label>
+        <input type="number" name="p_quantity"
+               value="{{ product['p_quantity'] }}"
+               min="0" step="1" required>
+
+        <label>Product Description</label>
+        <textarea name="p_desc"
+                  maxlength="500">{{ product['p_desc'] or '' }}</textarea>
+
+        <label>Product SKU</label>
+        <input type="text" name="p_sku"
+               value="{{ product['p_sku'] }}"
+               maxlength="30" required>
+
+        <button type="submit">Update Product</button>
+
+    </form>
+
+</body>
+</html>

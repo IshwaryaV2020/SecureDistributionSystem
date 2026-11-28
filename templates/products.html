@@ -27,6 +27,9 @@
                 <th>Description</th>
                 <th>SKU</th>
                 <th>Created Date</th>
+                {% if session.get("userrole") in ["admin", "inventory_manager"] %}
+                    <th>Actions</th>
+                {% endif %}
             </tr>
         </thead>
 
@@ -42,12 +45,22 @@
                 <td>{{ item["p_desc"] }}</td>
                 <td>{{ item["p_sku"] }}</td>
                 <td>{{ item["p_creationdate"] }}</td>
+                {% if session.get("userrole") in ["admin", "inventory_manager"] %}
+                    <td>
+                        <a href="{{ url_for('product_edit', p_id=item['p_id']) }}">
+            Edit
+        </a>
+    </td>
+{% endif %}
             </tr>
             {% else %}
             <tr>
-                <td colspan="8">No products available.</td>
+                <td colspan="{{ 9 if session.get('userrole') in ['admin', 'inventory_manager'] else 8 }}">
+    No products available.
+</td>
             </tr>
             {% endfor %}
+            
         </tbody>
     </table>
 
