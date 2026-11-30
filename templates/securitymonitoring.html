@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Monitoring Centre</title>
+</head>
+<body>
+
+    <h1>Security Monitoring Centre</h1>
+
+    <a href="{{ url_for('home') }}">Back to Homepage</a>
+
+    <h2>Suspicious Activity Alerts</h2>
+
+    <table border="1">
+        <tr>
+            <th>Alert ID</th>
+            <th>Username</th>
+            <th>Alert Type</th>
+            <th>Description</th>
+            <th>Date and Time (UTC)</th>
+        </tr>
+
+        {% for alert in alerts %}
+        <tr>
+            <td>{{ alert["alert_id"] }}</td>
+            <td>{{ alert["alert_username"] }}</td>
+            <td>{{ alert["alert_type"] }}</td>
+            <td>{{ alert["alert_details"] }}</td>
+            <td>{{ alert["alert_timestamp"] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No security alerts are available</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

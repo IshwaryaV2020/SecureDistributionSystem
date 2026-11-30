@@ -1,4 +1,5 @@
 import os
+from retail_alerts import record_alert, view_alerts, check_failed_login
 from datetime import timedelta
 from flask_wtf.csrf import CSRFProtect
 from retail_access import retail_role_required
@@ -56,7 +57,7 @@ def login():
             session["userrole"] = user[3]
 
             return redirect(url_for("home"))
-
+        check_failed_login(username)
         return render_template(
             "login.html", error="Invalid username or password."
         ), 401
@@ -71,7 +72,8 @@ def logout():
 @app.route("/securitymonitoring")
 @retail_role_required("admin")
 def security_monitoring():
-    return "Security Monitoring (Admin Access Only)"
+    alerts = view_alerts()
+    return render_template("securitymonitoring.html", alerts=alerts)
 
 
 @app.route("/products")
@@ -173,11 +175,16 @@ def product_delete(p_id):
             user = retail_cursor.fetchone()
 
         if not user or not verify_user_pwd(admin_pwd, user[0]):
-            return render_template(
-                "delete_product.html",
-                product=product,
-                error="Password verification failed."
-            ), 403
+                record_alert(
+                    session["username"],
+                    "Failed Password Verification",
+                    "Incorrect admin password entered during product deletion"
+                )
+                return render_template(
+                    "delete_product.html",
+                    product=product,
+                    error="Password verification failed."
+                ), 403
 
         validation_error = delete_product(p_id)
 

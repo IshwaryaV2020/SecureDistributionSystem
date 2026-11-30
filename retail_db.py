@@ -45,7 +45,15 @@ def create_retail_db():
                     DEFAULT CURRENT_TIMESTAMP
             )
         """)
-
+        retail_cursor.execute("""
+             CREATE TABLE IF NOT EXISTS retail_security_alerts (
+                alert_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                alert_username TEXT NOT NULL,
+                alert_type TEXT NOT NULL,
+                alert_details TEXT NOT NULL,
+                alert_timestamp TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )
+        """)
 
     print("Retail inventory database initialized successfully.")
 

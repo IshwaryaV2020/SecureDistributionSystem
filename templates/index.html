@@ -14,12 +14,19 @@
     <h2>Available Features</h2>
     <ul>
         <li><a href="{{ url_for('products') }}">Product Management</a></li>
+        {% if session.get("userrole") == "admin" %}
+    <li>
+        <a href="{{ url_for('security_monitoring') }}">
+            Security Monitoring Centre
+        </a>
+    </li>
+{% endif %}
         <li>Inventory Tracking</li>
         <li>Distribution Management</li>
         <li>Secure User Authentication</li>
     </ul>
 
-    <p>additional features will be implemented in later stages.</p>
+
     {% if session.get("userid") %}
 
     <p>Welcome, {{ session["username"] }}</p>
