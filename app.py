@@ -183,7 +183,7 @@ def product_delete(p_id):
                 return render_template(
                     "delete_product.html",
                     product=product,
-                    error="Password verification failed."
+                    error="Password verification failed"
                 ), 403
 
         validation_error = delete_product(p_id)
@@ -199,4 +199,4 @@ def product_delete(p_id):
     )
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
