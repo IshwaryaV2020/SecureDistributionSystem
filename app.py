@@ -1,5 +1,5 @@
 import os
-from retail_alerts import record_alert, view_alerts, check_failed_login
+from retail_alerts import record_alert, view_alerts, check_failed_login, check_login_limit
 from datetime import timedelta
 from flask_wtf.csrf import CSRFProtect
 from retail_access import retail_role_required
@@ -23,6 +23,13 @@ app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(minutes=15)
 
 retail_csrf = CSRFProtect(app)
 
+@app.after_request
+def retail_security_headers(response):
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'"
+    return response
+
 @app.route("/")
 @retail_role_required("admin", "inventory_manager", "employee")
 def home():
@@ -35,6 +42,12 @@ def login():
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         user_pwd = request.form.get("user_pwd", "")
+
+        if check_login_limit(username):
+            return render_template(
+                "login.html",
+                error="Too many login attempts. Please try again later."
+            ), 429
 
         db_path = Path(__file__).resolve().parent / "instance" / "retail.db"
 
@@ -183,7 +196,7 @@ def product_delete(p_id):
                 return render_template(
                     "delete_product.html",
                     product=product,
-                    error="Password verification failed"
+                    error="Password verification failed."
                 ), 403
 
         validation_error = delete_product(p_id)

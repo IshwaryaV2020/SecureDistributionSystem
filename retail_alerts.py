@@ -41,3 +41,13 @@ def check_failed_login(username):
             "Repeated Failed Login",
             "Three failed login attempts within five minutes."
         )
+
+def check_login_limit(username):
+    current_time = time()
+
+    recent_attempts = [
+        attempt for attempt in failed_attempts.get(username, [])
+        if current_time - attempt < 300
+    ]
+
+    return len(recent_attempts) >= 3
