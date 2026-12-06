@@ -12,6 +12,7 @@ A secure web application developed using Python and Flask to manage retail produ
 - SQLite
 - Argon2id
 - Flask-WTF
+- python-dotenv
 - Git and GitHub
 
 ## 3. Application Features
@@ -78,6 +79,7 @@ A secure web application developed using Python and Flask to manage retail produ
 | `templates/` | HTML templates for application pages. |
 | `style/` | CSS stylesheet for the application interface. |
 | `instance/` | Local SQLite database storage, excluded from GitHub. |
+| `.env` | Stores the application secret key locally and is excluded from GitHub. |
 | `requirements.txt` | Python dependencies required for the project. |
 | `.gitignore` | Prevents sensitive and unnecessary files from being committed. |
 | `README.md` | Project documentation, installation and usage instructions. |
@@ -132,10 +134,13 @@ Available roles:
 ### Step 7: Configure the application secret key
 
 ```powershell
-$env:RETAIL_SECRET_KEY = (python -c "import secrets; print(secrets.token_hex(32))")
+python -c "import secrets; from pathlib import Path; Path('.env').open('x').write('RETAIL_SECRET_KEY=' + secrets.token_hex(32) + '\n')"
 ```
 
-The secret key is stored as an environment variable instead  of being hardcoded into the application. This configuration is temporary and must be set again when opening a new terminal.
+The secret key is generated once and stored locally in the
+.env file. The application will automatically load the secret key
+using python-dotenv. The .env file is kept away from GitHub
+to prevent the exposing of sensitive configuration details.
 
 ### Step 8: Start the application
 
@@ -184,7 +189,7 @@ Select Logout to terminate the current user session and return to the login page
 | Database security | Unique, NOT NULL and CHECK constraints |
 | CSRF protection | Flask-WTF CSRF tokens for POST requests |
 | Session security | HttpOnly, SameSite=Lax and a 15-minute session lifetime configuration |
-| Secret key protection | Environment variable configuration |
+| Secret key protection | Local .env configuration with automatic loading using python-dotenv |
 | Brute-force mitigation | Temporary login restriction after three failed attempts within five minutes |
 | Clickjacking protection | X-Frame-Options and CSP frame-ancestors directives |
 | XSS mitigation | Content-Security-Policy and Jinja template escaping |

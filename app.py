@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 from retail_alerts import record_alert, view_alerts, check_failed_login, check_login_limit
 from datetime import timedelta
 from flask_wtf.csrf import CSRFProtect
@@ -13,7 +14,7 @@ from retail_products import (
 )
 from flask import abort
 
-
+load_dotenv()
 app = Flask(__name__, static_folder="style")
 app.config["SECRET_KEY"] = os.environ["RETAIL_SECRET_KEY"]
 app.config["SESSION_COOKIE_HTTPONLY"] = True
