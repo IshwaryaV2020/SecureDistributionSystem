@@ -11,10 +11,10 @@ The Product Distribution Management System is hosted on PythonAnywhere and can b
 
 The application is hosted independently using PythonAnywhere.
 
-Alternatively, the application can be launched locally by following the setup and installation instructions
+The application can also be launched locally by following the setup and installation instructions
 provided in this README.
 
-Demonstration account credentials are provided below.
+for demo purpose, credentials are given below.
 The following user accounts are available to show the app's role-based access control.
 
 | Username | User Role | Password |
