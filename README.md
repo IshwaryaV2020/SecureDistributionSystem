@@ -146,119 +146,114 @@ Step 8: Start the application by executing - ‘python app.py’
 
 Step 9: To access the application - We have to open a web browser and navigate to: http://127.0.0.1:5000
 
-9. Usage Guidelines
-Login:
+## 9. Usage Guidelines
+
+### Login:
 Enter the username and password created during account setup. Successful authentication redirects the user to the homepage.
-Product Management:
+
+### Product Management:
 Select Product Management from the homepage to view the retail inventory. Available product management operations depend on the assigned user role.
-Product Addition and Modification:
+
+### Product Addition and Modification:
 Administrators and inventory managers can use to add and modify products by providing valid product details, including name, category, price, quantity, description and SKU.
-Product Deletion:
+
+### Product Deletion:
 Only administrators can delete products. Additional password verification is required before confirming permanent deletion.
-Security Monitoring Centre:
+
+### Security Monitoring Centre:
 Administrators can access the Security Monitoring Centre to view suspicious activity alerts including repeated failed login attempts and unauthorized access attempts and failed password verification during product deletion.
-Logout:
+
+### Logout:
 Select Logout to terminate the current user session and return to the login page.
-10. Security Improvements
-Security Control
-Implementation
-Password security
-Argon2id password hashing 
-SQL injection prevention
-Parameterized SQL queries
-Access control
-Server-side role-based authorization
-Input validation
-Validation of product details, user roles and account information
-Database security
-Unique, NOT NULL and CHECK constraints
-CSRF protection
-Flask-WTF CSRF tokens for POST requests
-Session security
-HttpOnly, SameSite=Lax and a 15-minute session lifetime configuration
-Secret key protection
-Environment variable configuration
-Brute-force mitigation
-Temporary login restriction after three failed attempts within five minutes
-Clickjacking protection
-X-Frame-Options and CSP frame-ancestors directives
-XSS mitigation
-Content-Security-Policy and Jinja template escaping
-MIME-type protection
-X-Content-Type-Options header
-Suspiciousactivity monitoring
-Security alerts stored in the database
-Debug configuration
-Flask debug mode disabled
-Repository security
-Database, virtual environment and sensitive configuration files excluded using .gitignore
 
-11. Testing Process
+## 10. Security Improvements
+
+| Security Control | Implementation |
+|------------------|----------------|
+| Password security | Argon2id password hashing |
+| SQL injection prevention | Parameterized SQL queries |
+| Access control | Server-side role-based authorization |
+| Input validation | Validation of product details, user roles and account information |
+| Database security | Unique, NOT NULL and CHECK constraints |
+| CSRF protection | Flask-WTF CSRF tokens for POST requests |
+| Session security | HttpOnly, SameSite=Lax and a 15-minute session lifetime configuration |
+| Secret key protection | Environment variable configuration |
+| Brute-force mitigation | Temporary login restriction after three failed attempts within five minutes |
+| Clickjacking protection | X-Frame-Options and CSP frame-ancestors directives |
+| XSS mitigation | Content-Security-Policy and Jinja template escaping |
+| MIME-type protection | X-Content-Type-Options header |
+| Suspiciousactivity monitoring | Security alerts stored in the database |
+| Debug configuration | Flask debug mode disabled |
+| Repository security | Database, virtual environment and sensitive configuration files excluded using .gitignore |
+
+## 11. Testing Process
+
 Functional and security testing were performed throughout the development process to validate application functionality and the impact of security controls.
-Tool
-Purpose
-Selenium
-Automated functional testing
-Burp Suite Community Edition
-Web application security testing
-Bandit
-Static Application Security Testing (SAST)
-Python and SQLite
-Database integrity and input validation testing
 
-Functional Testing
+| Tool | Purpose |
+|------|---------|
+| Selenium | Automated functional testing |
+| Burp Suite Community Edition | Web application security testing |
+| Bandit | Static Application Security Testing (SAST) |
+| Python and SQLite | Database integrity and input validation testing |
+
+### Functional Testing
+
 Selenium was used to verify successful user login, to check invalid credential rejection and product management page access. Manual testing was done to check product CRUD operations, role-based permissions, logout functionality and suspicious activity alerts.
-Security Testing
-Burp Suite and manual security testing were used to check SQL injection input handling, unauthorized access restrictions, CSRF protection, HTTP security response headers and login rate limiting.
-Static Application Security Testing
-Bandit was used to test the Python application source code for potential security weaknesses. The initial scan identified one high-severity finding related with Flask debug mode.
-Security Remediation 
-Identified Weakness
-Control Implemented
-Flask debug mode enabled
-Disabled debug mode
-Missing HTTP security headers
-Implemented X-Frame-Options, X-Content-Type-Options and Content-Security-Policy
-Unrestricted repeated login attempts
-Implemented temporary login rate limiting
 
-Final Bandit Scan Results
-Parameter
-Initial Scan
-Final Scan
-Lines of code scanned
-452
-470
-High-severity findings
-1
-0
-Medium-severity findings
-0
-0
-Low-severity findings
-0
-0
+### Security Testing
+
+Burp Suite and manual security testing were used to check SQL injection input handling, unauthorized access restrictions, CSRF protection, HTTP security response headers and login rate limiting.
+
+### Static Application Security Testing
+
+Bandit was used to test the Python application source code for potential security weaknesses. The initial scan identified one high-severity finding related with Flask debug mode.
+
+### Security Remediation
+
+| Identified Weakness | Control Implemented |
+|---------------------|---------------------|
+| Flask debug mode enabled | Disabled debug mode |
+| Missing HTTP security headers | Implemented X-Frame-Options, X-Content-Type-Options and Content-Security-Policy |
+| Unrestricted repeated login attempts | Implemented temporary login rate limiting |
+
+### Final Bandit Scan Results
+
+| Parameter | Initial Scan | Final Scan |
+|-----------|--------------|------------|
+| Lines of code scanned | 452 | 470 |
+| High-severity findings | 1 | 0 |
+| Medium-severity findings | 0 | 0 |
+| Low-severity findings | 0 | 0 |
 
 Regression testing was performed following security remediation to verify that existing application functionality remained operational.
-12. Security Limitations
-The application is built for local development. For production deployment, this involves having an https configuration and a production server, as Secure cookie is not enabled for local http testing. Login rate limiting is based on in-memory storage and will be cleared when the application restarts. Temporary account lockouts can also be caused by username-based logon restrictions. The Bandit scan didn't find any security issues, but it doesn't mean that the application is completely secure.
-13. Version Control
-Git and GitHub were used throughout the development lifecycle to maintain regular commits including application development, database integration, authentication, authorization, security controls, functional testing and security remediation.
-14. Contributions and References
-This application is developed for individual academic assessment purpose for the Secure Web Development module of the MSc in Cybersecurity programme. The following frameworks, libraries, tools and security resources were used for the development and testing of the application:
-Python: https://docs.python.org/3/
-Flask: https://flask.palletsprojects.com/en/stable/
-SQLite: https://www.sqlite.org/docs.html
-Argon2-cffi: https://argon2-cffi.readthedocs.io/
-Flask-WTF: https://flask-wtf.readthedocs.io/en/stable/
-Jinja: https://jinja.palletsprojects.com/en/stable/
-Python-dotenv: https://pypi.org/project/python-dotenv/
-Selenium: https://www.selenium.dev/documentation
-Burp Suite: https://portswigger.net/burp/documentation
-Bandit: https://bandit.readthedocs.io/en/latest/
-Git: https://git-scm.com/doc
-GitHub: https://docs.github.com/
-OWASP: https://cheatsheetseries.owasp.org/
-15. Development Status
-Application development, functional testing, security testing, vulnerability controls implementation after testing have been completed.
 
+## 12. Security Limitations
+
+The application is built for local development. For production deployment, this involves having an https config and a production server as Secure cookie is not enabled for local http testing. Login rate limiting is based on in-memory storage and will be cleared when the application restarts. Temporary account lockouts can also be caused by username-based logon restrictions. The Bandit scan didn't find any security issues, but it doesn't mean that the application is completely secure.
+
+## 13. Version Control
+
+Git and GitHub were used throughout the development lifecycle to maintain regular commits including application development, database integration, authentication, authorization, security controls, functional testing and security remediation.
+
+## 14. Contributions and References
+
+This application is developed for individual academic assessment purpose for the Secure Web Development module of the MSc in Cybersecurity programme. The following frameworks, libraries, tools and security resources were used for the development and testing of the application:
+
+- Python: [https://docs.python.org/3/](https://docs.python.org/3/)
+- Flask: [https://flask.palletsprojects.com/en/stable/](https://flask.palletsprojects.com/en/stable/)
+- SQLite: [https://www.sqlite.org/docs.html](https://www.sqlite.org/docs.html)
+- Argon2-cffi: [https://argon2-cffi.readthedocs.io/](https://argon2-cffi.readthedocs.io/)
+- Flask-WTF: [https://flask-wtf.readthedocs.io/en/stable/](https://flask-wtf.readthedocs.io/en/stable/)
+- Jinja: [https://jinja.palletsprojects.com/en/stable/](https://jinja.palletsprojects.com/en/stable/)
+- Python-dotenv: [https://pypi.org/project/python-dotenv/](https://pypi.org/project/python-dotenv/)
+- Selenium: [https://www.selenium.dev/documentation](https://www.selenium.dev/documentation)
+- Burp Suite: [https://portswigger.net/burp/documentation](https://portswigger.net/burp/documentation)
+- Bandit: [https://bandit.readthedocs.io/en/latest/](https://bandit.readthedocs.io/en/latest/)
+- Git: [https://git-scm.com/doc](https://git-scm.com/doc)
+- GitHub: [https://docs.github.com/](https://docs.github.com/)
+- OWASP: [https://cheatsheetseries.owasp.org/](https://cheatsheetseries.owasp.org/)
+
+## 15. Development Status
+
+Application development, functional testing, security testing, vulnerability controls implementation after testing have been completed.
