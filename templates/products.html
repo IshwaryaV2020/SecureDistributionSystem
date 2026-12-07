@@ -2,70 +2,104 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Retail Inventory</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='retail_style.css') }}">
 </head>
-<body>
 
-    <h1>Retail Product Inventory</h1>
+<body class="retail_page">
 
-    <a href="{{ url_for('home') }}">Back to Homepage</a>
-    {% if session.get("userrole") in ["admin", "inventory_manager"] %}
-        <a href="{{ url_for('product_add') }}">Add Product</a>
-    {% endif %}
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Product ID</th>
-                <th>Product Name</th>
-                <th>Category</th>
-                <th>Price (€)</th>
-                <th>Quantity</th>
-                <th>Description</th>
-                <th>SKU</th>
-                <th>Created Date</th>
-                {% if session.get("userrole") in ["admin", "inventory_manager"] %}
-                    <th>Actions</th>
-                {% endif %}
-            </tr>
-        </thead>
+    <header class="retail_header">
+        <h1>Product Distribution Management System</h1>
+        <p>Retail Product Inventory</p>
+    </header>
 
+    <main class="retail_container">
 
-        <tbody>
-            {% for item in retail_items %}
-            <tr>
-                <td>{{ item["p_id"] }}</td>
-                <td>{{ item["p_name"] }}</td>
-                <td>{{ item["p_category"] }}</td>
-                <td>{{ "%.2f"|format(item["p_price"] / 100) }}</td>
-                <td>{{ item["p_quantity"] }}</td>
-                <td>{{ item["p_desc"] }}</td>
-                <td>{{ item["p_sku"] }}</td>
-                <td>{{ item["p_creationdate"] }}</td>
-                {% if session.get("userrole") in ["admin", "inventory_manager"] %}
-                    <td>
-                        <a href="{{ url_for('product_edit', p_id=item['p_id']) }}">
-            Edit
-        </a>
-        {% if session.get("userrole") == "admin" %}
-    <a href="{{ url_for('product_delete', p_id=item['p_id']) }}">
-        Delete
-    </a>
-{% endif %}
-    </td>
-{% endif %}
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="{{ 9 if session.get('userrole') in ['admin', 'inventory_manager'] else 8 }}">
-    No products available.
-</td>
-            </tr>
-            {% endfor %}
+        <div class="retail_navigation">
 
-        </tbody>
-    </table>
+            <a class="retail_back" href="{{ url_for('home') }}">
+                Back to Homepage
+            </a>
+
+            {% if session.get("userrole") in ["admin", "inventory_manager"] %}
+                <a class="retail_button" href="{{ url_for('product_add') }}">
+                    Add Product
+                </a>
+            {% endif %}
+
+        </div>
+
+        <div class="retail_table_box">
+
+            <table class="retail_table">
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price (€)</th>
+                        <th>Quantity</th>
+                        <th>Description</th>
+                        <th>SKU</th>
+                        <th>Created Date</th>
+
+                        {% if session.get("userrole") in ["admin", "inventory_manager"] %}
+                            <th>Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in retail_items %}
+
+                    <tr>
+                        <td>{{ item["p_id"] }}</td>
+                        <td>{{ item["p_name"] }}</td>
+                        <td>{{ item["p_category"] }}</td>
+                        <td>{{ "%.2f"|format(item["p_price"] / 100) }}</td>
+                        <td>{{ item["p_quantity"] }}</td>
+                        <td>{{ item["p_desc"] }}</td>
+                        <td>{{ item["p_sku"] }}</td>
+                        <td>{{ item["p_creationdate"] }}</td>
+
+                        {% if session.get("userrole") in ["admin", "inventory_manager"] %}
+                            <td>
+                                <a class="retail_edit"
+                                   href="{{ url_for('product_edit', p_id=item['p_id']) }}">
+                                    Edit
+                                </a>
+
+                                {% if session.get("userrole") == "admin" %}
+                                    <a class="retail_delete"
+                                       href="{{ url_for('product_delete', p_id=item['p_id']) }}">
+                                        Delete
+                                    </a>
+                                {% endif %}
+                            </td>
+                        {% endif %}
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="{{ 9 if session.get('userrole') in ['admin', 'inventory_manager'] else 8 }}">
+                            No products available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+        <footer class="retail_footer">
+            National College of Ireland - Secure Web Development Project
+        </footer>
+
+    </main>
 
 </body>
 </html>

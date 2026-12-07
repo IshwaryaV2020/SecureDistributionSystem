@@ -2,34 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Retail Login</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='retail_style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='retail_style.css') }}">
 </head>
-<body>
-<div class="login_box">
-    <h1>Product Distribution System</h1>
-    <h2>User Login</h2>
-{% if error %}
-    <p class="error_msg">{{ error }}</p>
-{% endif %}
-    <form method="POST" action="/login">
 
-        <input type="hidden" name="csrf_token"
-               value="{{ csrf_token() }}">
+<body class="retail_page">
 
-        <label>Username:</label>
-        <input type="text" name="username" required>
+    <header class="retail_header">
+        <h1>Product Distribution Management System</h1>
+        <p>Secure User Authentication</p>
+    </header>
 
-        <br><br>
+    <div class="login_box">
 
-        <label>Password:</label>
-        <input type="password" name="user_pwd" required>
+        <h2>User Login</h2>
 
-        <br><br>
+        {% if error %}
+            <p class="error_msg">{{ error }}</p>
+        {% endif %}
 
-        <button type="submit">Login</button>
+        <form method="POST" action="/login">
 
-    </form>
-</div>
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>Username:</label>
+            <input type="text" name="username" required>
+
+            <br><br>
+
+            <label>Password:</label>
+            <input type="password" name="user_pwd" required>
+
+            <br><br>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+    </div>
+
+    <footer class="retail_footer">
+        National College of Ireland - Secure Web Development Project
+    </footer>
+
 </body>
 </html>

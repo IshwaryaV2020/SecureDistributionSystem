@@ -1,44 +1,77 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure Product Distribution System</title>
+    <title>Product Distribution System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='retail_style.css') }}">
 </head>
-<body>
-    <h1>Secure Product Distribution Management System</h1>
 
-    <p>Welcome to the Product Distribution System.</p>
+<body class="retail_page">
 
-    <h2>Available Features</h2>
-    <ul>
-        <li><a href="{{ url_for('products') }}">Product Management</a></li>
-        {% if session.get("userrole") == "admin" %}
-    <li>
-        <a href="{{ url_for('security_monitoring') }}">
-            Security Monitoring Centre
-        </a>
-    </li>
-{% endif %}
-        <li>Inventory Tracking</li>
-        <li>Distribution Management</li>
-        <li>Secure User Authentication</li>
-    </ul>
+    <header class="retail_header">
+        <h1>Product Distribution Management System</h1>
+        <p>Retail Management Portal</p>
+    </header>
 
+    <main class="retail_container">
 
-    {% if session.get("userid") %}
+        {% if session.get("userid") %}
 
-    <p>Welcome, {{ session["username"] }}</p>
-    <p>Role: {{ session["userrole"] }}</p>
+        <div class="retail_welcome">
+            <div>
+                <h2>Welcome, {{ session["username"] }}</h2>
+                <p>Role: {{ session["userrole"] }}</p>
+            </div>
 
-    <form method="POST" action="{{ url_for('logout') }}">
-        <input type="hidden" name="csrf_token"
-               value="{{ csrf_token() }}">
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
 
-        <button type="submit">Logout</button>
-    </form>
+                <button type="submit">Logout</button>
+            </form>
+        </div>
 
-{% endif %}
+        {% endif %}
+
+        <h2>Available Features</h2>
+
+        <div class="retail_dashboard">
+
+            <div class="retail_card">
+                <h2>Product Management</h2>
+                <p>View and manage retail products and inventory based on your assigned role.</p>
+
+                <a class="retail_button" href="{{ url_for('products') }}">
+                    View Products
+                </a>
+            </div>
+
+            {% if session.get("userrole") == "admin" %}
+
+            <div class="retail_card">
+                <h2>Security Monitoring Centre</h2>
+                <p>Monitor suspicious activities and review security alerts.</p>
+
+                <a class="retail_button" href="{{ url_for('security_monitoring') }}">
+                    View Alerts
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="retail_card">
+            <h2>Secure User Session</h2>
+            <p>Role-based access control is enabled</p>
+        </div>
+
+        <footer class="retail_footer">
+            National College of Ireland - Secure Web Development Project
+        </footer>
+
+    </main>
+
 </body>
 </html>

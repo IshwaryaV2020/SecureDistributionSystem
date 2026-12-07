@@ -47,7 +47,7 @@ driver.find_element(By.NAME, "user_pwd").send_keys(password)
 driver.find_element(By.TAG_NAME, "button").click()
 sleep(2)
 
-driver.find_element(By.LINK_TEXT, "Product Management").click()
+driver.find_element(By.LINK_TEXT, "View Products").click()
 
 if "Retail Product Inventory" in driver.page_source:
     print("Test-31: PASS - Product inventory displayed")

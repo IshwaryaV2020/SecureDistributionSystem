@@ -7,11 +7,12 @@ body {
 .login_box {
     width: 85%;
     max-width: 380px;
-    margin: 80px auto;
+    margin: 60px auto;
     padding: 30px;
-    background-color: white;
-    border: 1px solid #dddddd;
+    background-color: #B4D7CD;
+    border: 1px solid #8EA8C3;
     border-radius: 8px;
+    box-sizing: border-box;
 }
 
 h1, h2 {
@@ -58,4 +59,229 @@ button:hover {
 .error_msg {
     color: red;
     text-align: center;
+}
+
+
+/* Web App page styling */
+
+/* Application page styling */
+
+.retail_page {
+    background-color: #FFEEB3;
+    color: #333333;
+}
+
+.retail_page h1,
+.retail_page h2 {
+    color: #222222;
+}
+
+.retail_header {
+    background-color: #8EA8C3;
+    padding: 25px;
+    text-align: center;
+}
+
+.retail_header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.retail_container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.retail_welcome {
+    background-color: #B4D7CD;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.retail_welcome h2 {
+    text-align: left;
+    margin: 0;
+}
+
+.retail_dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.retail_card {
+    background-color: #B4D7CD;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.retail_dashboard .retail_card {
+    flex: 1;
+    min-width: 220px;
+}
+
+.retail_card p {
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.retail_page a {
+    color: #333333;
+}
+
+.retail_page button,
+.retail_page .retail_button {
+    background-color: #F47321;
+    color: #222222;
+    width: auto;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.retail_page button:hover,
+.retail_page .retail_button:hover {
+    background-color: #8EA8C3;
+}
+
+.retail_container > .retail_card {
+    background-color: #8EA8C3;
+}
+
+.retail_footer {
+    text-align: center;
+    color: #333333;
+    font-size: 13px;
+    padding: 15px;
+}
+
+
+
+
+/* Product inventory styling */
+
+.retail_navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.retail_back {
+    background-color: #8EA8C3;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.retail_table_box {
+    overflow-x: auto;
+}
+
+.retail_table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    font-size: 14px;
+}
+
+.retail_table th {
+    background-color: #8EA8C3;
+    padding: 12px;
+    border: 1px solid #aaaaaa;
+}
+
+.retail_table td {
+    padding: 12px;
+    border: 1px solid #aaaaaa;
+    text-align: center;
+}
+
+.retail_table tr:nth-child(even) {
+    background-color: #B4D7CD;
+}
+
+.retail_edit {
+    display: inline-block;
+    background-color: #8EA8C3;
+    padding: 7px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin: 3px;
+}
+
+.retail_delete {
+    display: inline-block;
+    background-color: #F47321;
+    padding: 7px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin: 3px;
+}
+
+
+/* Product form styling */
+
+.retail_form {
+    background-color: #B4D7CD;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.retail_form label {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.retail_form input,
+.retail_form select,
+.retail_form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaaaaa;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.retail_form textarea {
+    height: 80px;
+}
+
+.retail_form button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+
+/* Product deletion warning */
+
+.retail_warning {
+    background-color: #FFEEB3;
+    color: #b22222;
+    padding: 12px;
+    border: 1px solid #F47321;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Login page styling */
+
+.retail_page .login_box button {
+    width: 100%;
+}
+
+.login_box label {
+    font-weight: bold;
 }

@@ -1,42 +1,63 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Retail Product</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='retail_style.css') }}">
 </head>
 
-<body>
+<body class="retail_page">
 
-    <h1>Delete Retail Product</h1>
+    <header class="retail_header">
+        <h1>Product Distribution Management System</h1>
+        <p>Delete Retail Product</p>
+    </header>
 
-    <a href="{{ url_for('products') }}">Back to Product Inventory</a>
+    <main class="retail_container">
 
-    <h2>Confirm Product Deletion</h2>
+        <a class="retail_back" href="{{ url_for('products') }}">
+            Back to Product Inventory
+        </a>
 
-    <p>Product Name: {{ product['p_name'] }}</p>
-    <p>Product SKU: {{ product['p_sku'] }}</p>
-    <p>Product Quantity: {{ product['p_quantity'] }}</p>
+        <div class="retail_form">
 
-    <p>This action will permanently delete the product.</p>
+            <h2>Confirm Product Deletion</h2>
 
-    {% if error %}
-        <p class="error_msg">{{ error }}</p>
-    {% endif %}
+            <p><strong>Product Name:</strong> {{ product['p_name'] }}</p>
+            <p><strong>Product SKU:</strong> {{ product['p_sku'] }}</p>
+            <p><strong>Product Quantity:</strong> {{ product['p_quantity'] }}</p>
 
-    <form method="POST"
-          action="{{ url_for('product_delete', p_id=product['p_id']) }}">
+            <p class="retail_warning">
+                This action will permanently delete the product.
+            </p>
 
-        <input type="hidden" name="csrf_token"
-               value="{{ csrf_token() }}">
+            {% if error %}
+                <p class="error_msg">{{ error }}</p>
+            {% endif %}
 
-        <label>Enter Admin Password to Confirm Deletion</label>
+            <form method="POST"
+                  action="{{ url_for('product_delete', p_id=product['p_id']) }}">
 
-        <input type="password" name="admin_pwd" required>
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
 
-        <button type="submit">Confirm Deletion</button>
+                <label>Enter Admin Password to Confirm Deletion</label>
 
-    </form>
+                <input type="password" name="admin_pwd" required>
+
+                <button type="submit">Confirm Deletion</button>
+
+            </form>
+
+        </div>
+
+        <footer class="retail_footer">
+            National College of Ireland - Secure Web Development Project
+        </footer>
+
+    </main>
 
 </body>
 </html>

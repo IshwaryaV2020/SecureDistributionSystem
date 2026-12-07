@@ -1,66 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Retail Product</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='retail_style.css') }}">
 </head>
 
-<body>
+<body class="retail_page">
 
-    <h1>Edit Retail Product</h1>
+    <header class="retail_header">
+        <h1>Product Distribution Management System</h1>
+        <p>Edit Retail Product</p>
+    </header>
 
-    <a href="{{ url_for('products') }}">Back to Product Inventory</a>
+    <main class="retail_container">
 
-    {% if error %}
-        <p class="error_msg">{{ error }}</p>
-    {% endif %}
+        <a class="retail_back" href="{{ url_for('products') }}">
+            Back to Product Inventory
+        </a>
 
-    <form method="POST"
-          action="{{ url_for('product_edit', p_id=product['p_id']) }}">
+        <div class="retail_form">
 
-        <input type="hidden" name="csrf_token"
-               value="{{ csrf_token() }}">
+            <h2>Edit the product details</h2>
 
-        <label>Product Name</label>
-        <input type="text" name="p_name"
-               value="{{ product['p_name'] }}"
-               maxlength="100" required>
+            {% if error %}
+                <p class="error_msg">{{ error }}</p>
+            {% endif %}
 
-        <label>Product Category</label>
-        <select name="p_category" required>
-            {% for category in retail_categories %}
-                <option value="{{ category }}"
-                    {% if category == product['p_category'] %}
-                        selected
-                    {% endif %}>
-                    {{ category }}
-                </option>
-            {% endfor %}
-        </select>
+            <form method="POST"
+                  action="{{ url_for('product_edit', p_id=product['p_id']) }}">
 
-        <label>Product Price (€)</label>
-        <input type="number" name="p_price"
-               value="{{ '%.2f'|format(product['p_price'] / 100) }}"
-               min="0" step="0.01" required>
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
 
-        <label>Product Quantity</label>
-        <input type="number" name="p_quantity"
-               value="{{ product['p_quantity'] }}"
-               min="0" step="1" required>
+                <label>Product Name</label>
+                <input type="text" name="p_name"
+                       value="{{ product['p_name'] }}"
+                       maxlength="100" required>
 
-        <label>Product Description</label>
-        <textarea name="p_desc"
-                  maxlength="500">{{ product['p_desc'] or '' }}</textarea>
+                <label>Product Category</label>
+                <select name="p_category" required>
+                    {% for category in retail_categories %}
+                        <option value="{{ category }}"
+                            {% if category == product['p_category'] %}
+                                selected
+                            {% endif %}>
+                            {{ category }}
+                        </option>
+                    {% endfor %}
+                </select>
 
-        <label>Product SKU</label>
-        <input type="text" name="p_sku"
-               value="{{ product['p_sku'] }}"
-               maxlength="30" required>
+                <label>Product Price (€)</label>
+                <input type="number" name="p_price"
+                       value="{{ '%.2f'|format(product['p_price'] / 100) }}"
+                       min="0" step="0.01" required>
 
-        <button type="submit">Update Product</button>
+                <label>Product Quantity</label>
+                <input type="number" name="p_quantity"
+                       value="{{ product['p_quantity'] }}"
+                       min="0" step="1" required>
 
-    </form>
+                <label>Product Description</label>
+                <textarea name="p_desc"
+                          maxlength="500">{{ product['p_desc'] or '' }}</textarea>
+
+                <label>Product SKU</label>
+                <input type="text" name="p_sku"
+                       value="{{ product['p_sku'] }}"
+                       maxlength="30" required>
+
+                <button type="submit">Update Product</button>
+
+            </form>
+
+        </div>
+
+        <footer class="retail_footer">
+            National College of Ireland - Secure Web Development Project
+        </footer>
+
+    </main>
 
 </body>
 </html>

@@ -1,39 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Security Monitoring Centre</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='retail_style.css') }}">
 </head>
-<body>
 
-    <h1>Security Monitoring Centre</h1>
+<body class="retail_page">
 
-    <a href="{{ url_for('home') }}">Back to Homepage</a>
+    <header class="retail_header">
+        <h1>Product Distribution Management System</h1>
+        <p>Security Monitoring Centre</p>
+    </header>
 
-    <h2>Suspicious Activity Alerts</h2>
+    <main class="retail_container">
 
-    <table border="1">
-        <tr>
-            <th>Alert ID</th>
-            <th>Username</th>
-            <th>Alert Type</th>
-            <th>Description</th>
-            <th>Date and Time (UTC)</th>
-        </tr>
+        <div class="retail_navigation">
+            <a class="retail_back" href="{{ url_for('home') }}">
+                Back to Homepage
+            </a>
+        </div>
 
-        {% for alert in alerts %}
-        <tr>
-            <td>{{ alert["alert_id"] }}</td>
-            <td>{{ alert["alert_username"] }}</td>
-            <td>{{ alert["alert_type"] }}</td>
-            <td>{{ alert["alert_details"] }}</td>
-            <td>{{ alert["alert_timestamp"] }}</td>
-        </tr>
-        {% else %}
-        <tr>
-            <td colspan="5">No security alerts are available</td>
-        </tr>
-        {% endfor %}
-    </table>
+        <h2>Suspicious Activity Alerts</h2>
+
+        <div class="retail_table_box">
+
+            <table class="retail_table">
+
+                <thead>
+                    <tr>
+                        <th>Alert ID</th>
+                        <th>Username</th>
+                        <th>Alert Type</th>
+                        <th>Description</th>
+                        <th>Date and Time (UTC)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for alert in alerts %}
+
+                    <tr>
+                        <td>{{ alert["alert_id"] }}</td>
+                        <td>{{ alert["alert_username"] }}</td>
+                        <td>{{ alert["alert_type"] }}</td>
+                        <td>{{ alert["alert_details"] }}</td>
+                        <td>{{ alert["alert_timestamp"] }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5">
+                            No security alerts are available
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <footer class="retail_footer">
+            National College of Ireland - Secure Web Development Project
+        </footer>
+
+    </main>
 
 </body>
 </html>
