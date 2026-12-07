@@ -3,11 +3,26 @@ Product Distribution Management System
 A secure web application developed using Python and Flask to manage retail products and inventory. It offers product management and suspicious activity monitoring with security features like CSRF protection, secure session management, input validation, password hashing and role-based access controls. The application is also tested for it’s functionality and security to identify and correct the security flaws found during the testing process. 
 ### Live Application Demo
 
-The application can also be accessed through GitHub Codespaces using the following link:
+The Product Distribution Management System is hosted on PythonAnywhere and can be accessed using the following link:
 
-[Launch Product Distribution Management System](https://glowing-space-system-v5gw5wvvrrw3xgpw-5000.app.github.dev/)
+**Primary Application URL:**
 
-Note: The live application is available only when GitHub Codespaces is active and the Flask server is running. If the application is not available, follow the setup instructions given to launch it locally.
+[Launch Application](https://ishwaryasubha.pythonanywhere.com/)
+
+The application is hosted independently using PythonAnywhere.
+
+Alternatively, the application can be launched locally by following the setup and installation instructions
+provided in this README.
+
+Demonstration account credentials are provided below.
+The following user accounts are available to show the app's role-based access control.
+
+| Username | User Role | Password |
+|----------|-----------|----------|
+| admin | Administrator | Adminishwarya@2020 |
+| manager | Inventory Manager | Managerishwarya@2020 |
+| employee123 | Employee | Employeeishwarya@2020 |
+
 
 2. Technologies
 Python, Flask, HTML and CSS, SQLite, Argon2id, Flask-WTF, Git and GitHub
