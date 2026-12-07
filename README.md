@@ -1,6 +1,9 @@
-Product Distribution Management System
-1. Project Overview
-A secure web application developed using Python and Flask to manage retail products and inventory. It offers product management and suspicious activity monitoring with security features like CSRF protection, secure session management, input validation, password hashing and role-based access controls. The application is also tested for it’s functionality and security to identify and correct the security flaws found during the testing process. 
+# Product Distribution Management System
+
+## 1. Project Overview
+
+A secure web application developed using Python and Flask to manage retail products and inventory. It offers product management and suspicious activity monitoring with security features like CSRF protection, secure session management, input validation, password hashing and role-based access controls. The application is also tested for it’s functionality and security to identify and correct the security flaws found during the testing process.
+
 ### Live Application Demo
 
 The Product Distribution Management System is hosted on PythonAnywhere and can be accessed using the following link:
@@ -9,13 +12,9 @@ The Product Distribution Management System is hosted on PythonAnywhere and can b
 
 [Launch Application](https://ishwaryasubha.pythonanywhere.com/)
 
-The application is hosted independently using PythonAnywhere.
+The application is hosted independently using PythonAnywhere. The application can also be launched locally by following the setup and installation instructions provided in this README.
 
-The application can also be launched locally by following the setup and installation instructions
-provided in this README.
-
-for demo purpose, credentials are given below.
-The following user accounts are available to show the app's role-based access control.
+for demo purpose, credentials are given below. The following user accounts are available to show the app's role-based access control.
 
 | Username | User Role | Password |
 |----------|-----------|----------|
@@ -23,128 +22,135 @@ The following user accounts are available to show the app's role-based access co
 | manager | Inventory Manager | Managerishwarya@2020 |
 | employee123 | Employee | Employeeishwarya@2020 |
 
+## 2. Technologies
 
-2. Technologies
-Python, Flask, HTML and CSS, SQLite, Argon2id, Flask-WTF, Git and GitHub
-3. Application Features
-Secure user account creation, User authentication and logout, Role-based access control, Product creation, viewing, modification and deletion, Retail inventory management, Admin password verification for product deletion, Security Monitoring Centre, Suspicious activity alerts, Temporary login restriction
-4. Security Objectives
-To prevent SQL injection through parameterized queries.
-To protect user passwords using Argon2id hashing.
-To ensure no unauthorized access occurs through role-based authorization.
-Validation of user inputs on the server side.
-Protection of user sessions and authentication processes.
-To prevent cross-site request forgery using CSRF tokens.
-Detect and restrict any repeated failed login attempts.
-Preventing any clickjacking and cross-site scripting risks.
-To maintain database integrity and availabilty.
-5. User Roles & Access Permissions
-Functionality
-Admin
-Inventory Manager
-Employee
-View products
-Yes
-Yes
-Yes
-Add products
-Yes
-Yes
-No
-Modify products
-Yes
-Yes
-No
-Delete products
-Yes
-No
-No
-Security Monitoring Centre
-Yes
-No
-No
+- Python
+- Flask
+- HTML and CSS
+- SQLite
+- Argon2id
+- Flask-WTF
+- Git and GitHub
 
-6. Security Controls
-Argon2id password hashing
-Parameterized SQL queries
-Server-side input validation
-Role-based authorization
-CSRF token protection
-Secure session management
-Environment-based secret key configuration
-Database integrity constraints
-Login rate limiting
-HTTP security response headers
-Suspicious activity detection
-Flask debug mode disabled
-7. Project Structure
-Folder
-Description
-app.py
-Main Flask application containing routes, authentication, session configuration and security headers
-retail_db.py
-Database initialization and table creation
-retail_users.py
-User account creation and role validation
-retail_security.py
-Argon2id password hashing and verification
-retail_access.py
-Role-based access control and authorization
-retail_products.py
-Product CRUD operations and input validation.
-retail_alerts.py
-Suspicious activity detection, alert management and login rate limiting
-retail_test.py
-Automated functional testing using Selenium.
-templates/
-HTML templates for application pages.
-style/
-CSS stylesheet for the application interface.
-instance/
-Local SQLite database storage, excluded from GitHub.
-requirements.txt
-Python dependencies required for the project.
-.gitignore
-Prevents sensitive and unnecessary files from being committed.
-README.md
-Project documentation, installation and usage instructions.
+## 3. Application Features
 
+- Secure user account creation
+- User authentication and logout
+- Role-based access control
+- Product creation, viewing, modification and deletion
+- Retail inventory management
+- Admin password verification for product deletion
+- Security Monitoring Centre
+- Suspicious activity alerts
+- Temporary login restriction
 
-8. Setup and Installation Instructions
-Step 1: Cloning the repository
+## 4. Security Objectives
+
+- To prevent SQL injection through parameterized queries.
+- To protect user passwords using Argon2id hashing.
+- To ensure no unauthorized access occurs through role-based authorization.
+- Validation of user inputs on the server side.
+- Protection of user sessions and authentication processes.
+- To prevent cross-site request forgery using CSRF tokens.
+- Detect and restrict any repeated failed login attempts.
+- Preventing any clickjacking and cross-site scripting risks.
+- To maintain database integrity and availabilty.
+
+## 5. User Roles & Access Permissions
+
+| Functionality | Admin | Inventory Manager | Employee |
+|---------------|-------|-------------------|----------|
+| View products | Yes | Yes | Yes |
+| Add products | Yes | Yes | No |
+| Modify products | Yes | Yes | No |
+| Delete products | Yes | No | No |
+| Security Monitoring Centre | Yes | No | No |
+
+## 6. Security Controls
+
+- Argon2id password hashing
+- Parameterized SQL queries
+- Server-side input validation
+- Role-based authorization
+- CSRF token protection
+- Secure session management
+- Environment-based secret key configuration
+- Database integrity constraints
+- Login rate limiting
+- HTTP security response headers
+- Suspicious activity detection
+- Flask debug mode disabled
+
+## 7. Project Structure
+
+| Folder | Description |
+|--------|-------------|
+| `app.py` | Main Flask application containing routes, authentication, session configuration and security headers |
+| `retail_db.py` | Database initialization and table creation |
+| `retail_users.py` | User account creation and role validation |
+| `retail_security.py` | Argon2id password hashing and verification |
+| `retail_access.py` | Role-based access control and authorization |
+| `retail_products.py` | Product CRUD operations and input validation. |
+| `retail_alerts.py` | Suspicious activity detection, alert management and login rate limiting |
+| `retail_test.py` | Automated functional testing using Selenium. |
+| `templates/` | HTML templates for application pages. |
+| `style/` | CSS stylesheet for the application interface. |
+| `instance/` | Local SQLite database storage, excluded from GitHub. |
+| `requirements.txt` | Python dependencies required for the project. |
+| `.gitignore` | Prevents sensitive and unnecessary files from being committed. |
+| `README.md` | Project documentation, installation and usage instructions. |
+
+## 8. Setup and Installation Instructions
+
+### Step 1: Cloning the repository
+
 git clone https://github.com/IshwaryaV2020/SecureDistributionSystem.git
 cd SecureDistributionSystem
 
-Step 2: Creating a virtual environment - python -m venv .venv
+### Step 2: Creating a virtual environment
 
-Step 3: To activate the virtual environment, execute - .\.venv\Scripts\Activate.ps1
+python -m venv .venv
 
-Step 4: Next, install dependencies for project - python -m pip install -r requirements.txt
+### Step 3: To activate the virtual environment, execute
 
-Step 5: Initialise the database - python -c "from retail_db import create_retail_db; create_retail_db()"
+.\.venv\Scripts\Activate.ps1
 
-Step 6: Create user accounts
+### Step 4: Next, install dependencies for project
+
+python -m pip install -r requirements.txt
+
+### Step 5: Initialise the database
+
+python -c "from retail_db import create_retail_db; create_retail_db()"
+
+### Step 6: Create user accounts
 
 python retail_users.py
+
 
 Enter a username, select a valid user role and provide a password containing 15 to 128 characters.
 
 Available roles:
-admin
-inventory_manager
-employee
 
-Step 7: Configuring the application secret key
+- admin
+- inventory_manager
+- employee
+
+### Step 7: Configuring the application secret key
 
 We should generate a secret key and store it in a local ‘.env’ file and then execute the below powershell command.
 
 python -c "import secrets; from pathlib import Path; Path('.env').open('x').write('RETAIL_SECRET_KEY=' + secrets.token_hex(32) + '\n')"
 
-By doing this, secret key is auto loaded using Python-dotenv whenever the application is starts. We have to configure this only once. The ‘.env’ file is hidden using ‘.gitignore’ to protect sensitive configuration information from being exposed to GitHub. The secret key is stored as environment variable instead of being hardcoded in the application. 
+By doing this, secret key is auto loaded using Python-dotenv whenever the application is starts. We have to configure this only once. The ‘.env’ file is hidden using ‘.gitignore’ to protect sensitive configuration information from being exposed to GitHub. The secret key is stored as environment variable instead of being hardcoded in the application.
 
-Step 8: Start the application by executing - ‘python app.py’
+### Step 8: Start the application by executing
 
-Step 9: To access the application - We have to open a web browser and navigate to: http://127.0.0.1:5000
+python app.py
+
+### Step 9: To access the application
+
+We have to open a web browser and navigate to: http://127.0.0.1:5000
 
 ## 9. Usage Guidelines
 
