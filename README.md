@@ -116,21 +116,34 @@ git clone https://github.com/IshwaryaV2020/SecureDistributionSystem.git
 cd SecureDistributionSystem
 
 Step 2: Creating a virtual environment - python -m venv .venv
+
 Step 3: To activate the virtual environment, execute - .\.venv\Scripts\Activate.ps1
+
 Step 4: Next, install dependencies for project - python -m pip install -r requirements.txt
+
 Step 5: Initialise the database - python -c "from retail_db import create_retail_db; create_retail_db()"
+
 Step 6: Create user accounts
+
 python retail_users.py
+
 Enter a username, select a valid user role and provide a password containing 15 to 128 characters.
+
 Available roles:
 admin
 inventory_manager
 employee
+
 Step 7: Configuring the application secret key
+
 We should generate a secret key and store it in a local ‘.env’ file and then execute the below powershell command.
+
 python -c "import secrets; from pathlib import Path; Path('.env').open('x').write('RETAIL_SECRET_KEY=' + secrets.token_hex(32) + '\n')"
-By doing this, secret key is automatically loaded using Python-dotenv whenever the application is starts. We have to configure this only once. The ‘.env’ file is hidden using ‘.gitignore’ to protect sensitive configuration information from being exposed to GitHub. The secret key is stored as environment variable instead of being hardcoded in the application. 
+
+By doing this, secret key is auto loaded using Python-dotenv whenever the application is starts. We have to configure this only once. The ‘.env’ file is hidden using ‘.gitignore’ to protect sensitive configuration information from being exposed to GitHub. The secret key is stored as environment variable instead of being hardcoded in the application. 
+
 Step 8: Start the application by executing - ‘python app.py’
+
 Step 9: To access the application - We have to open a web browser and navigate to: http://127.0.0.1:5000
 
 9. Usage Guidelines
